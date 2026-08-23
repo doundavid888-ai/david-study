@@ -1,0 +1,6 @@
+{
+  "name": "學生學習歷程網站",
+  "description": "南二中蔡東庭同學的學生學習歷程個人作品集網站與管理後台",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

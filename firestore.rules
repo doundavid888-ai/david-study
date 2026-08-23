@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 檢查是否為管理員
+    function isAdmin() {
+      return request.auth != null && 
+             request.auth.token.email == 'doundavid888@gmail.com';
+    }
+
+    // 所有展示資料：公開可讀，僅管理員可寫
+    match /siteProfile/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /projects/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /projectImages/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /timeline/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /skills/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
